@@ -1,5 +1,6 @@
 import { useContext, useState } from "react";
 import { UserContext } from "./UserContext";
+import { apiUrl } from "../lib/api";
 
 export function UserProvider({ children }) {
   const initialUser = JSON.parse(localStorage.getItem("session")) ?? {
@@ -8,12 +9,11 @@ export function UserProvider({ children }) {
     email: "",
   };
 
-  const API_URL = import.meta.env.VITE_API_URL;
   const [user, setUser] = useState(initialUser);
 
   const login = async (email, password) => {
     try {
-      const result = await fetch(`${API_URL}/api/user/login`, {
+      const result = await fetch(apiUrl("/api/user/login"), {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -46,7 +46,7 @@ export function UserProvider({ children }) {
   };
 
   const logout = async () => {
-    await fetch(`${API_URL}/api/user/logout`, {
+    await fetch(apiUrl("/api/user/logout"), {
       method: "POST",
       credentials: "include",
     });

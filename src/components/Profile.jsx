@@ -1,6 +1,7 @@
 import { useUser } from "../contexts/UserProvider";
 import { useEffect, useState, useRef } from "react";
 import { Link } from "react-router-dom";
+import { apiUrl, assetUrl } from "../lib/api";
 
 export default function Profile() {
   const { logout } = useUser();
@@ -8,9 +9,6 @@ export default function Profile() {
   const [data, setData] = useState({});
   const [hasImage, setHasImage] = useState(false);
   const fileInputRef = useRef(null);
-  const API_URL = import.meta.env.VITE_API_URL;
-
-  console.log(`URL => ${API_URL}`);
 
   async function onUpdateImage() {
     const file = fileInputRef.current?.files[0];
@@ -23,7 +21,7 @@ export default function Profile() {
     formData.append("file", file);
 
     try {
-      const response = await fetch(`${API_URL}/api/user/profile/image`, {
+      const response = await fetch(apiUrl("/api/user/profile/image"), {
         method: "POST",
         body: formData,
         credentials: "include",
@@ -41,7 +39,7 @@ export default function Profile() {
   }
 
   async function fetchProfile() {
-    const result = await fetch(`${API_URL}/api/user/profile`, {
+    const result = await fetch(apiUrl("/api/user/profile"), {
       credentials: "include",
     });
 
@@ -90,7 +88,7 @@ export default function Profile() {
             <div className="flex flex-col items-center mb-8">
               {hasImage ? (
                 <img
-                  src={`${API_URL}${data.profileImage}`}
+                  src={assetUrl(data.profileImage)}
                   alt="Profile"
                   className="w-40 h-40 rounded-full object-cover border-4 border-indigo-200 shadow-lg mb-4"
                 />
